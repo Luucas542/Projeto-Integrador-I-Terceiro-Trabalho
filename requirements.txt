@@ -1,5 +1,6 @@
-pandas
-pyarrow
-requests
+pandas>=2.2
+pyarrow>=15
+requests>=2.31
 jupyter
-streamlit
+ipykernel
+streamlit>=1.50

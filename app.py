@@ -46,6 +46,7 @@ anos_selecionados = st.sidebar.multiselect(
     "Ano do arquivo SRAG",
     options=anos_disponiveis,
     default=anos_disponiveis,
+    placeholder="Selecione o(s) ano(s)",
 )
 
 ufs_disponiveis = sorted(df_geo["uf_residencia"].unique().tolist())
@@ -53,6 +54,7 @@ ufs_selecionadas = st.sidebar.multiselect(
     "UF de Residência (vazio = todas)",
     options=ufs_disponiveis,
     default=[],
+    placeholder="Todas as UFs",
 )
 
 if not anos_selecionados:
@@ -105,7 +107,7 @@ with aba1:
         .set_index("semana_epi_sintomas")
     )
     st.line_chart(serie_semanal[["registros", "hospitalizados", "uti", "obitos_srag"]])
-    st.dataframe(serie_semanal.reset_index(), use_container_width=True)
+    st.dataframe(serie_semanal.reset_index(), width="stretch")
 
 with aba2:
     st.subheader("Contagem de Registros por UF de Residência")
@@ -114,8 +116,8 @@ with aba2:
         .sum()
         .sort_values("registros", ascending=False)
     )
-    st.bar_chart(ranking_uf.set_index("uf_residencia")["registros"])
-    st.dataframe(ranking_uf, use_container_width=True)
+    st.bar_chart(ranking_uf.set_index("uf_residencia")["registros"], sort=False)
+    st.dataframe(ranking_uf, width="stretch")
 
 with aba3:
     c1, c2 = st.columns(2)
@@ -125,14 +127,14 @@ with aba3:
         por_faixa = demo_f.groupby("faixa_etaria", as_index=False)["registros"].sum()
         por_faixa["ordem"] = por_faixa["faixa_etaria"].apply(lambda x: ordem_faixas.index(x) if x in ordem_faixas else 99)
         por_faixa = por_faixa.sort_values("ordem").drop(columns="ordem")
-        st.bar_chart(por_faixa.set_index("faixa_etaria")["registros"])
+        st.bar_chart(por_faixa.set_index("faixa_etaria")["registros"], sort=False)
 
     with c2:
         st.subheader("Por Sexo e Raça/Cor")
         por_sexo = demo_f.groupby("sexo", as_index=False)["registros"].sum().sort_values("registros", ascending=False)
-        st.bar_chart(por_sexo.set_index("sexo")["registros"])
+        st.bar_chart(por_sexo.set_index("sexo")["registros"], sort=False)
         por_raca = demo_f.groupby("raca_cor", as_index=False)["registros"].sum().sort_values("registros", ascending=False)
-        st.dataframe(por_raca, use_container_width=True)
+        st.dataframe(por_raca, width="stretch")
 
 with aba4:
     c1, c2 = st.columns(2)
@@ -143,7 +145,7 @@ with aba4:
             .sum()
             .sort_values("registros", ascending=False)
         )
-        st.bar_chart(por_classi.set_index("classificacao_final")["registros"])
+        st.bar_chart(por_classi.set_index("classificacao_final")["registros"], sort=False)
 
     with c2:
         st.subheader("Evolução Clínica")
@@ -152,7 +154,7 @@ with aba4:
             .sum()
             .sort_values("registros", ascending=False)
         )
-        st.bar_chart(por_evol.set_index("evolucao")["registros"])
+        st.bar_chart(por_evol.set_index("evolucao")["registros"], sort=False)
 
     st.subheader("Detalhamento: Hospitalização, UTI e Suporte Ventilatório")
     detalhe_grav = (
@@ -160,4 +162,4 @@ with aba4:
         .sum()
         .sort_values("registros", ascending=False)
     )
-    st.dataframe(detalhe_grav, use_container_width=True)
+    st.dataframe(detalhe_grav, width="stretch")

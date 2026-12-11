@@ -1,4 +1,12 @@
+# Ambiente virtual
 .venv/
+
+# Dados gerados pelo pipeline (recriados ao executar os notebooks)
 bronze/
 data/
 *.part
+
+# Arquivos temporários do Python e do Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
